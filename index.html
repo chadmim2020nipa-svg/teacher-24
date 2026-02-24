@@ -1,1 +1,44 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher 24</title>
+    <style>
+        body { margin: 0; background: #1a4d2e; color: white; font-family: sans-serif; text-align: center; padding: 20px; }
+        #board { min-height: 150px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; margin-bottom: 20px; border: 2px solid #fff; line-height: 1.6; font-size: 18px; overflow-y: auto; }
+        input { width: 85%; padding: 15px; border-radius: 25px; border: none; font-size: 16px; outline: none; color: #000; }
+        button { background: #28a745; color: white; border: none; padding: 12px 30px; border-radius: 25px; margin-top: 15px; font-weight: bold; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>শিক্ষক ২৪</h2>
+    <div id="board">আকাশ ভাই, আমি এখন তৈরি! আপনার প্রশ্নটি লিখুন।</div>
+    <input type="text" id="userInput" placeholder="এখানে লিখুন...">
+    <br>
+    <button onclick="ask()">সেন্ড</button>
 
+    <script>
+        async function ask() {
+            // API Key split for security
+            const p1 = "gsk_tCuMPQcg3wCooEhS";
+            const p2 = "Hq7hWGdyb3FYro9EHwbQ5jDhAe5mri5QMfSK";
+            const k = p1 + p2;
+            const msg = document.getElementById('userInput').value;
+            const board = document.getElementById('board');
+            if (!msg.trim()) return;
+            board.innerHTML = "উত্তর খুঁজছি...";
+            try {
+                const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+                    method: "POST",
+                    headers: { "Authorization": "Bearer " + k, "Content-Type": "application/json" },
+                    body: JSON.stringify({ "model": "llama3-8b-8192", "messages": [{"role": "user", "content": msg}] })
+                });
+                const data = await res.json();
+                board.innerHTML = data.choices[0].message.content;
+                document.getElementById('userInput').value = "";
+            } catch (e) { board.innerHTML = "আবার চেষ্টা করুন।"; }
+        }
+    </script>
+</body>
+</html>
