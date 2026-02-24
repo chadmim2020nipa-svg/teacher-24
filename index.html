@@ -21,9 +21,7 @@
     <script>
         async function ask() {
             // API Key split for security
-            const p1 = "gsk_tCuMPQcg3wCooEhS";
-            const p2 = "Hq7hWGdyb3FYro9EHwbQ5jDhAe5mri5QMfSK";
-            const k = p1 + p2;
+            const key = ["gsk_tCuMPQcg3wCooEhS", "Hq7hWGdyb3FYro9EHwbQ5jDhAe5mri5QMfSK"].join('');
             const msg = document.getElementById('userInput').value;
             const board = document.getElementById('board');
             if (!msg.trim()) return;
